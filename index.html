@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101e2a" />
+    <title>Большой сугроб</title>
+  </head>
+  <body>
+    <main class="game">
+      <div id="scene" aria-label="Трёхмерный сугроб"></div>
+      <header class="top">
+        <span class="brand"><span aria-hidden="true">✦</span> НОВОГОДНИЕ РАСКОПКИ</span>
+        <details class="fair"><summary>Ярмарка</summary><div><strong>Мастерская</strong><small id="stage"></small><button id="tool-tier"></button><button id="power"></button><button id="upgrade"></button><small>Расширяет площадь одного взмаха.</small><button id="helper"></button><small>Снеговик раскапывает соседний участок.</small><button id="tea"></button><small>Горячий чай ускоряет восстановление сил.</small><strong>Постройки</strong><button class="build"></button><small>Каждый уровень ускоряет автокопание на 55 мс за удар.</small><button class="build"></button><small>Каждый уровень добавляет 10% к добыче снежинок.</small></div></details><button id="sound" type="button" aria-pressed="true">Звук вкл.</button><details class="music-credit"><summary>Музыка</summary><p>«Jingle Bells (Calm)» — Kevin MacLeod · <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100188" target="_blank" rel="noopener noreferrer">источник</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a></p></details>
+      </header>
+      <aside class="score" aria-label="Снежинки">
+        <span aria-hidden="true">❄</span>
+        <div><strong id="balance">0</strong><small>Снежинки</small><small id="effects"></small></div>
+      </aside>
+      <details class="companion"><summary>Спутник · <span id="pet-name">Иней</span></summary><div>
+        <img id="pet-mini" width="112" height="72" alt="Твой спутник"><button id="edit-pet">Изменить спутника</button>
+        <button id="nose"></button><button id="paws"></button><small id="mood"></small><button id="care">Угостить · 8 ❄</button></div></details>
+      <dialog id="creator"><form id="pet-form"><h2>Твой спутник</h2><canvas id="portrait" width="280" height="180"></canvas>
+<label>Имя<input id="nickname" maxlength="16" value="Иней" required></label>
+<input type="hidden" id="species" value="fox"><input type="hidden" id="gear" value="scarf">
+<fieldset><legend>Животное</legend><div class="segments" id="animals"></div></fieldset>
+<fieldset><legend>Окрас</legend><div class="palette" id="coats"></div><label class="custom">Свой оттенок<input type="color" id="coat" value="#cc7948"></label></fieldset>
+<fieldset><legend>Аксессуар</legend><div class="segments" id="outfits"></div></fieldset>
+<fieldset id="gear-colors"><legend>Цвет аксессуара</legend><div class="palette" id="trims"></div><label class="custom">Свой оттенок<input type="color" id="scarf" value="#c85b42"></label></fieldset>
+<button>Готово</button></form></dialog>
+<dialog id="wheel"><h2>Зимний подарок</h2><div class="slot"><div id="reel"></div></div><p id="prize" role="status"></p><button id="accept">Продолжить</button></dialog>
+<button id="gift" hidden aria-label="Открыть новогодний подарок" title="Открыть подарок"><i aria-hidden="true"></i></button>
+      <section class="controls" aria-label="Управление раскопками">
+        <div class="layer">
+          <span id="swatch"></span>
+          <div><small>ТЕКУЩИЙ СЛОЙ</small><strong id="layer-name">Рыхлый снег</strong></div>
+        </div>
+        <div class="depth">
+          <small id="energy"></small><span id="depth-label">До льда: 4 блока</span>
+          <progress id="depth" max="4" value="0" aria-label="Глубина раскопок"></progress>
+        </div>
+        <button id="dig" type="button">Копать</button><button id="auto" title="Пробел" aria-pressed="false">Авто: выкл</button>
+      </section>
+      <div id="finale" hidden><div class="finale-copy"><small>ПРАЗДНИК НАЧИНАЕТСЯ</small><h1>С Новым годом!</h1><p>Пусть в новом году будет больше тепла, радости и чудес.</p><button id="finish-finale" type="button">В парк</button></div></div>
+      <p id="message" role="status"></p>
+      <div id="rewards" aria-hidden="true"></div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

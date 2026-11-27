@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.npm-cache/
+*.log
+*.mp4
+Screenshot_*.jpg
+outputs/
+publish-site/
+publish-site-new/
+.openai/
+public/audio/silent-night.mp3
+public/audio/jingle-bells.mp3
